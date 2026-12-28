@@ -1,0 +1,96 @@
+<div class="page">
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title style="color: white;">Report Creater</mat-card-title>
+    </mat-card-header>
+    <mat-card-content class="flexlayout column center" style="margin: 20px;">
+      <div class="flexlayout row center" style="width: 100%;">
+        <app-list [width]="300" [height]="300" [list]="reportItems()"
+          [selectedItem]="selectedReport()" (itemSelected)="selectRpt($event)"></app-list>
+        <div class="flexlayout column center" style="margin-left: 5px;">
+          @if (selectedReport() === 'schedule' || selectedReport() === 'leave'
+            || selectedReport() === 'cofs' || selectedReport() === 'enterprise') {
+            <div class="flexlayout row center flexgap" style="width: 100%;">
+              <mat-form-field floatLabel="always" style="width: 250px;">
+                <mat-label>Report Year</mat-label>
+                <input matInput type="number" [formField]="reportForm.year">
+              </mat-form-field>
+              @if (selectedReport() === 'cofs') {
+                <mat-form-field floatLabel="always" style="width: 250px;">
+                  <mat-label>Report Month</mat-label>
+                  <mat-select [formField]="reportForm.month">
+                    @for (month of months; track month; let i = $index) {
+                      <mat-option [value]="i">{{month}}</mat-option>
+                    }
+                  </mat-select>
+                </mat-form-field>
+              }
+            </div>
+          }
+          @if (selectedReport() === 'chargenumber' || selectedReport() === 'msnsummary'
+            || selectedReport() === 'draw') {
+            <div class="flexlayout row center flexgap" style="width: 100%;">
+              <mat-form-field floatLabel="always" style="width: 250px;">
+                @if (selectedReport() === 'chargenumber') {
+                  <mat-label>Report Date</mat-label>
+                }
+                @else {
+                  <mat-label>Report Start Date</mat-label>
+                }
+                <input matInput [matDatepicker]="startpicker" [formField]="reportForm.date">
+                <mat-datepicker-toggle matIconSuffix [for]="startpicker">
+                </mat-datepicker-toggle>
+                <mat-datepicker #startpicker></mat-datepicker>
+              </mat-form-field>
+              @if (selectedReport() !== 'chargenumber') {
+                <mat-form-field floatLabel="always" style="width: 250px;">
+                  <mat-label>Report End Date</mat-label>
+                  <input matInput [matDatepicker]="endpicker" [formField]="reportForm.enddate">
+                  <mat-datepicker-toggle matIconSuffix [for]="endpicker">
+                  </mat-datepicker-toggle>
+                  <mat-datepicker #endpicker></mat-datepicker>
+                </mat-form-field>
+              }
+            </div>
+          }
+          @if (selectedReport() === 'chargenumber' || selectedReport() === 'leave') {
+            <div class="flexlayout row center flexgap" style="width: 100%">
+              <mat-form-field floatLabel="always" style="width: 250px;">
+                <mat-label>Report Company</mat-label>
+                <mat-select [formField]="reportForm.company">
+                  @for (co of companyList(); track co) {
+                    <mat-option [value]="co">{{co.toUpperCase()}}</mat-option>
+                  }
+                </mat-select>
+              </mat-form-field>
+            </div>
+          }
+          @if (selectedReport() === 'msnsummary' || selectedReport() === 'draw') {
+            <div class="flexlayout row center flexgap" style="width: 100%;">
+              <mat-form-field floatLabel="always" style="width: 250px;">
+                <mat-label>Report Limits</mat-label>
+                <mat-select [formField]="reportForm.limits">
+                  @for (limit of limits; track limit; let i = $index) {
+                    <mat-option [value]="limitValues[i]" style="color: white;">
+                      {{limit}}</mat-option>
+                  }
+                </mat-select>
+              </mat-form-field>
+              <label style="color: white;margin-bottom: 5px;">
+                <input type="checkbox" [formField]="reportForm.daily">
+                Include Any Daily Reports
+            </label>
+            </div>
+          }
+          @if (selectedReport() !== '') {
+            <div class="flexlayout row center" style="width: 100%;">
+              <button matButton="filled" class="add-button" (click)="onCreate()">
+                Create Report
+              </button>
+            </div>
+          }
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>

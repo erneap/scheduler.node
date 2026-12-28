@@ -1,0 +1,29 @@
+<div class="flexlayout row topleft">
+  <div class="flexlayout row center data">
+    {{sensor().sensorID.toUpperCase()}}
+  </div>
+  <div class="flexlayout row center data">
+    {{convertMinutesToHours(sensor().preflightMinutes)}}
+  </div>
+  <div class="flexlayout row center data">
+    {{convertMinutesToHours(sensor().scheduledMinutes)}}
+  </div>
+  <div class="flexlayout row center data">
+    {{convertMinutesToHours(sensor().executedMinutes)}}
+  </div>
+  <div class="flexlayout row center data">
+    {{convertMinutesToHours(sensor().postflightMinutes)}}
+  </div>
+  <div class="flexlayout row center data">
+    {{sensor().finalCode}}
+  </div>
+  <div class="flexlayout row center data">
+    {{(sensor().kitNumber !== '') ? sensor().kitNumber : '&nbsp;'}}
+  </div>
+  <div class="flexlayout row center data">
+    {{sensor().sensorOutage.totalOutageMinutes}}
+  </div>
+  <div class="flexlayout row center data">
+    {{executionPercent()}}
+  </div>
+</div>

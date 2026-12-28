@@ -1,0 +1,24 @@
+{
+  "name": "scheduler-models",
+  "version": "1.5.50",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "/dist"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "prebuild": "npm version patch && npx tsc",
+    "publish": "npm version patch && npx tsc && cd dist && npm version patch && npm publish && cd ..",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "type": "module",
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "description": "",
+  "devDependencies": {
+    "@types/node": "^25.6.0",
+    "typescript": "^5.9.2"
+  }
+}

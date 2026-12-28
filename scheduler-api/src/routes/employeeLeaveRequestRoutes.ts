@@ -1,0 +1,119 @@
+import { Request, Response, Router } from "express";
+import { auth } from '../middleware/authorization.middleware';
+import { NewEmployeeLeaveRequest } from "scheduler-models/scheduler/employees";
+import { UpdateRequest } from "scheduler-models/general";
+import { EmployeeService, postLogEntry } from "scheduler-services";
+
+const router = Router();
+
+/**
+ * This method is used to add a new leave request for an employee.
+ * Steps:
+ * 1) Get the new leave request data from the request body
+ * 2) Get the employee from the database
+ * 3) Check to see if there already is a leave for this period. if found, throw error
+ * 4) Create the new leave request in draft status.
+ * 5) Add it to the employee's leave request list.
+ * 6) Update the employee in the database
+ * 7) Respond with the employee to the client.
+ */
+router.post('/employee/request', auth, async(req: Request, res: Response) => {
+  try {
+    const data = req.body as NewEmployeeLeaveRequest;
+    if (data) {
+      const empService = new EmployeeService();
+      const employee = await empService.get(data.employee);
+      // check to see if a leave request is present for the same dates, if found, send
+      // an error message
+      const start = new Date(data.startdate);
+      const end = new Date(data.enddate);
+      let found = false;
+      employee.requests.forEach(req => {
+        if (req.startdate.getTime() === start.getTime() 
+          && req.enddate.getTime() === end.getTime()) {
+          found = true;
+        }
+      });
+      if (found) {
+        throw new Error('Leave Request for dates already created');
+      }
+      employee.createLeaveRequest(start, end, data.code, data.comment);
+
+      await empService.replace(employee);
+      res.status(201).json(employee);
+    } else {
+      throw new Error('New Leave Request data missing')
+    }
+  } catch (err) {
+    const error = err as Error;
+    await postLogEntry('employee', `employeeLeaveRequest: Post: Error: ${error.message}`);
+    res.status(400).json({'message': error.message});
+  }
+});
+
+/**
+ * This method is called to update a leave request with the value given.  The employee
+ * object has a method for updating the request, so it is called.
+ * Steps:
+ * 1) Get the update information from the request body
+ * 2) Get the employee from the database
+ * 3) Ensure the request id is present in the update information.  If not, throw error
+ * 4) Update the employee request by calling the employee object's updateleaverequest
+ * method.
+ * 5) Update the employee in the database
+ * 6) Respond with the employee object to the client
+ */
+router.put('/employee/request', auth, async(req: Request, res: Response) => {
+  try {
+    const data = req.body as UpdateRequest;
+    if (data) {
+      const empService = new EmployeeService();
+      const employee = await empService.get(data.id);
+      if (data.optional) {
+        const ans = employee.updateLeaveRequest(data.optional, data.field, data.value);
+        await empService.replace(employee);
+        res.status(200).json(employee);
+      } else {
+        throw new Error('Leave Request ID missing from update');
+      }
+    }
+  } catch (err) {
+    const error = err as Error;
+    console.log(err);
+    await postLogEntry('employee', `employeeLeaveRequest: Put: Error: ${error.message}`);
+    res.status(400).json({'message': error.message});
+  }
+});
+
+/**
+ * This method is called to delete a leave request from an employee.  The employee object
+ * has a method to delete the request, so it is called.
+ * Steps:
+ * 1) Get the employee id and request id from the request parameters
+ * 2) Get the employee from the database
+ * 3) Call the employee deleteLeaveRequest method to remove the leave request and any 
+ * associated data.
+ * 4) Update the employee in the database
+ * 5) Response with the updated employee to the client.
+ */
+router.delete('/employee/request/:id/:reqid', auth, async(req: Request, res: Response) => {
+  try {
+    const empID = req.params.id as string;
+    const reqID = req.params.reqid as string;
+    if (empID && reqID) {
+      const empService = new EmployeeService();
+      const employee = await empService.get(empID);
+      employee.deleteLeaveRequest(reqID);
+      await empService.replace(employee);
+      res.status(200).json(employee);
+    } else {
+      throw new Error('Employee and/or request id missing');
+    }
+  } catch (err) {
+    const error = err as Error;
+    await postLogEntry('employee', `employeeLeaveRequest: Delete: Error: ${error.message}`);
+    res.status(400).json({'message': error.message});
+  }
+});
+
+export default router;

@@ -1,0 +1,40 @@
+<div class="flexlayout column topleft">
+  <div class="flexlayout row center title" style="margin-bottom: 5px;">New Ground Outage Editor</div>
+  <div class="flexlayout row center flexgap">
+    <mat-form-field floatLabel="always" style="width: 250px;">
+      <mat-label>Ground System</mat-label>
+      <mat-select [formField]="outageForm.system" (selectionChange)="setEnclaves()">
+        <mat-option value=""></mat-option>
+        @if (metricsService.groundSystems().length > 0) {
+          @for (sys of metricsService.groundSystems(); track sys.id) {
+            <mat-option [value]="sys.id" style="color: white;">{{sys.id}}</mat-option>
+          }
+        }
+      </mat-select>
+    </mat-form-field>
+    <mat-form-field floatLabel="always" style="width: 250px;">
+      <mat-label>System Enclave</mat-label>
+      <mat-select [formField]="outageForm.enclave">
+        @for (enc of enclaves(); track enc) {
+          <mat-option [value]="enc" style="color: white;">{{enc}}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+    <mat-form-field floatLabel="always" style="width: 250px;">
+      <mat-label>Outage Date</mat-label>
+      <input matInput [formField]="outageForm.outageDate" [matDatepicker]="picker">
+      <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+      <mat-datepicker #picker></mat-datepicker>
+    </mat-form-field>
+  </div>
+  <div class="flexlayout row center flexgap" style="width: 100%;">
+    @if (outageForm().valid()) {
+      <button matButton="filled" class="add-button" (click)="onAdd()">
+        Add
+      </button>
+    }
+    <button matButton="filled" class="clear-button" (click)="onClear()">
+      Clear
+    </button>
+  </div>
+</div>

@@ -1,0 +1,6 @@
+<div class="flexlayout column topleft">
+  @for (group of authService.getMenu(); track group.id) {
+    <app-navigation-menu-group [group]="group" (toggle)="onToggle($event)">
+    </app-navigation-menu-group>
+  }
+</div>

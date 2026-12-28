@@ -1,0 +1,13 @@
+.DS_Store
+authApi/.env
+client/.env
+convertData/.env
+general-api/.env
+initial.json
+metrics-api/.env
+scheduler-api/env
+/scheduler-api/node_modules
+/scheduler-models/dist
+/scheduler-models/node_modules
+/scheduler-services/dist
+/scheduler-services/node_modules

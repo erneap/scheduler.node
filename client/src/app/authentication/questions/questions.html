@@ -1,0 +1,71 @@
+<div class="page">
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title style="color: white;">Security Questions </mat-card-title>
+    </mat-card-header>
+    <mat-card-content class="flexlayout row topcenter flexgap" style="margin: 20px;">
+      <div class="flexlayout row topcenter flexgap">
+        <div class="flexlayout column topcenter flexgap">
+          <!-- Security Questions Section-->
+          <div class="flexlayout column center flexgap" >
+            <div class="label">Security Question 1:</div>
+            <mat-form-field floatLabel="always" style="width: 400px;margin: 3px 3px 0 3px;">
+              <mat-label>Question:</mat-label>
+              <mat-select [formField]="questionForm.question1"
+                (selectionChange)="updateSecurityQuestion('question1')">
+                @for (question of questions; track question.id) {
+                  <mat-option [value]="question.question" style="color: white;">
+                    {{question.question}}
+                  </mat-option>
+                }
+              </mat-select>
+            </mat-form-field>
+            <mat-form-field floatLabel="always" style="width: 400px;margin: 0 3px 3px 3px;">
+              <mat-label>Answer:</mat-label>
+              <input matInput type="password" [formField]="questionForm.answer1"
+                (change)="updateSecurityQuestion('answer1')">
+            </mat-form-field>
+          </div>
+          <div class="flexlayout column center flexgap" >
+            <div class="label">Security Question 2:</div>
+            <mat-form-field floatLabel="always" style="width: 400px;margin: 3px 3px 0 3px;">
+              <mat-label>Question:</mat-label>
+              <mat-select [formField]="questionForm.question2" 
+                (selectionChange)="updateSecurityQuestion('question2')">
+                @for (question of questions; track question.id) {
+                  <mat-option [value]="question.question" style="color: white;">
+                    {{question.question}}
+                  </mat-option>
+                }
+              </mat-select>
+            </mat-form-field>
+            <mat-form-field floatLabel="always" style="width: 400px;margin: 0 3px 3px 3px;">
+              <mat-label>Answer:</mat-label>
+              <input matInput type="password" [formField]="questionForm.answer2" 
+                (change)="updateSecurityQuestion('answer2')">
+            </mat-form-field>
+          </div>
+          <div class="flexlayout column center flexgap" >
+            <div class="label">Security Question 3:</div>
+            <mat-form-field floatLabel="always" style="width: 400px;margin: 3px 3px 0 3px;">
+              <mat-label>Question:</mat-label>
+              <mat-select [formField]="questionForm.question3" 
+                (selectionChange)="updateSecurityQuestion('question3')">
+                @for (question of questions; track question.id) {
+                  <mat-option [value]="question.question" style="color: white;">
+                    {{question.question}}
+                  </mat-option>
+                }
+              </mat-select>
+            </mat-form-field>
+            <mat-form-field floatLabel="always" style="width: 400px;margin: 0 3px 3px 3px;">
+              <mat-label>Answer:</mat-label>
+              <input matInput type="password" [formField]="questionForm.answer3" 
+                (change)="updateSecurityQuestion('answer3')">
+            </mat-form-field>
+          </div>
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>

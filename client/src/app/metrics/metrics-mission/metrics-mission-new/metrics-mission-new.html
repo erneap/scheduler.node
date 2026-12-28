@@ -1,0 +1,55 @@
+<div class="flexlayout column center">
+  <div class="flexlayout row center title" style="width: 100%;margin-bottom: 10px;">
+    New Mission Entry
+  </div>
+  <div class="flexlayout row center flexgap" style="width: 100%;">
+    <mat-form-field floatLabel="always" style="width: 250px;">
+      <mat-label>Mission Date</mat-label>
+      <input matInput [matDatepicker]="picker" [formField]="newMissionForm.missiondate"
+        readonly="true">
+      <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+      <mat-datepicker #picker></mat-datepicker>
+      @if (newMissionForm.missiondate().invalid()) {
+        <mat-error>* required</mat-error>
+      }
+    </mat-form-field>
+    <mat-form-field floatLabel="always" style="width: 250px;">
+      <mat-label>Mission Platform</mat-label>
+      <mat-select [formField]="newMissionForm.platform">
+        @for (plat of platforms; track plat) {
+          <mat-option [value]="plat" style="color: white;">{{plat}}</mat-option>
+        }
+      </mat-select>
+      @if (newMissionForm.platform().invalid()) {
+        <mat-error>* required</mat-error>
+      }
+    </mat-form-field>
+    <mat-form-field floatLabel="always" style="width: 250px;">
+      <mat-label>Sortie ID</mat-label>
+      <input matInput type="number" [formField]="newMissionForm.sortie" >
+      @if (getErrorMessage('sortie') !== '') {
+        <mat-error>* {{getErrorMessage('sortie')}}</mat-error>
+      }
+    </mat-form-field>
+  </div>
+  @if (newMissionForm.platform().value().toLowerCase() === 'u2') {
+    <div class="flexlayout row center flexgap" style="width: 100%;">
+      @for (sen of sensors; track sen) {
+        <label>
+          <input type="radio" [formField]="newMissionForm.sensor" [value]="sen">
+          {{sen.toUpperCase()}}
+        </label>
+      }
+    </div>
+  }
+  <div class="flexlayout row center flexgap" style="width: 100%;margin-top: 5px;">
+    @if (checkFormValid()) {
+      <button matButton="filled" class="add-button" (click)="onAdd()">
+        Add
+      </button>
+    }
+    <button matButton="filled" class="clear-button" (click)="onClear()">
+      Clear
+    </button>
+  </div>
+</div>

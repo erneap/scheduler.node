@@ -1,0 +1,7 @@
+<div class="flexlayout column topleft flexwrap userlist" [style]="getListMaxHeight()">
+  @for (user of accounts(); track user.id) {
+    <div [class]="getClasses(user)" (click)="selectUser(user.id)">
+      {{user.getLastFirst()}}
+    </div>
+  }
+</div>

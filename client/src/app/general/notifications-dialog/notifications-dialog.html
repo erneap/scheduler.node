@@ -1,0 +1,23 @@
+<h2 mat-dialog-title>Notifications</h2>
+<mat-dialog-content>
+  <div class="flexlayout column center" style="margin: 5px;">
+  @if (noticeService.notices().length > 0) {
+    @for (notice of noticeService.notices(); track notice.id) {
+      <app-notification-line [notice]="notice" [users]="users()" (checked)="onChecked($event)">
+      </app-notification-line>
+    }
+  }
+  @else {
+    No Notification in list!
+  }
+  </div>
+</mat-dialog-content>
+<mat-dialog-actions>
+  <button matButton="filled" (click)="onAcknowledgeSome()" >
+    Acknowledge Selected
+  </button>
+  <button matButton="filled" cdkFocusInitial (click)="onAcknowledgeAll()">
+    Acknowledge All
+  </button>
+  <button matButton="filled" mat-dialog-close>Close</button>
+</mat-dialog-actions>

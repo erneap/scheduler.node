@@ -1,0 +1,130 @@
+<div class="flexlayout column center">
+  <div class="flexlayout row center flexgap" style="width: 100%;">
+    <mat-form-field floatLabel="always" style="width: 250px;">
+      <mat-label>Mission Date</mat-label>
+      <input matInput [matDatepicker]="picker" [formField]="missionForm.missionDate"
+        readonly="true">
+      <!--<mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>-->
+      <mat-datepicker #picker></mat-datepicker>
+    </mat-form-field>
+    <mat-form-field floatLabel="always" style="width: 250px;">
+      <mat-label>Mission Platform</mat-label>
+      <input matInput [formField]="missionForm.platform">
+    </mat-form-field>
+    <mat-form-field floatLabel="always" style="width: 250px;">
+      <mat-label>Sortie ID</mat-label>
+      <input matInput type="number" [formField]="missionForm.sortie" 
+        (change)="update('sortie')">
+      @if (getErrorMessage('sortie') !== '') {
+        <mat-error>{{getErrorMessage('sortie')}}</mat-error>
+      }
+    </mat-form-field>
+    <button matButton="filled" class="delete-button" (click)="onDelete()">
+      Delete
+    </button>
+  </div>
+  <div class="flexlayout row center flexgap" style="width: 100%;">
+    <mat-form-field floatLabel="always" style="width: 250px;">
+      <mat-label>Mission Exploitation</mat-label>
+      <mat-select [formField]="missionForm.exploitation" 
+        (selectionChange)="update('exploitation')">
+        @if (metricsService.getSystemInfo()?.exploitations) {
+          @for (exp of metricsService.getSystemInfo()!.exploitations; track exp.id) {
+            <mat-option [value]="exp.id.toLowerCase()">
+              {{exp.id.toUpperCase()}}
+            </mat-option>
+          }
+        }
+      </mat-select>
+    </mat-form-field>
+    @if (showTailNumber()) {
+      <mat-form-field floatLabel="always" style="width: 250px;">
+        <mat-label>Tail Number</mat-label>
+        <mat-select [formField]="missionForm.tailNumber"
+          (selectionChange)="update('tailnumber')">
+          <mat-select value=""></mat-select>
+          <mat-select value="A">A</mat-select>
+          <mat-select value="B">B</mat-select>
+          <mat-select value="C">C</mat-select>
+          <mat-select value="D">D</mat-select>
+          <mat-select value="E">E</mat-select>
+        </mat-select>
+      </mat-form-field>
+    }
+    <mat-form-field floatLabel="always" style="width: 250px;">
+      <mat-label>Communications Method</mat-label>
+      <mat-select [formField]="missionForm.communications"
+        (selectionChange)="update('communications')">
+        @if (metricsService.getSystemInfo()?.communications) {
+          @for (comm of metricsService.getSystemInfo()!.communications; track comm.id) {
+            @if (useCommunications(comm)) {
+              <mat-option [value]="comm.id.toLowerCase()">
+                {{comm.explanation}}
+              </mat-option>
+            }
+          }
+        }
+      </mat-select>
+    </mat-form-field>
+  </div>
+  <div class="flexlayout row center flexgap" style="width: 100%;">
+    <mat-form-field floatLabel="always" style="width: 250px;">
+      <mat-label>Primary DCGS</mat-label>
+      <mat-select [formField]="missionForm.primaryDCGS"
+        (selectionChange)="update('primarydcgs')">
+        @if (metricsService.getSystemInfo()?.dCGSs) {
+          @for (dcgs of metricsService.getSystemInfo()!.dCGSs; track dcgs.id) {
+            @if (useDCGS(dcgs)) {
+              <mat-option [value]="dcgs.id">
+                {{dcgs.id}}
+              </mat-option>
+            }
+          }
+        }
+      </mat-select>
+    </mat-form-field>
+    <mat-form-field floatLabel="always" style="width: 250px;">
+      <mat-label>Mission Overlap (minutes)</mat-label>
+      <input matInput [formField]="missionForm.overlap" (blur)="update('overlap')">
+    </mat-form-field>
+  </div>
+  <div class="flexlayout row center flexgap" style="width: 100%;margin-bottom: 10px;">
+    <label>
+      <input type="radio" value="executed" [formField]="missionForm.execution"
+        (change)="update('execution')">
+      Executed
+    </label>
+    <label>
+      <input type="radio" value="cancelled" [formField]="missionForm.execution"
+        (change)="update('execution')">
+      Cancelled
+    </label>
+    <label>
+      <input type="radio" value="aborted" [formField]="missionForm.execution"
+        (change)="update('execution')">
+      Aborted
+    </label>
+    <label>
+      <input type="radio" value="indef" [formField]="missionForm.execution"
+        (change)="update('execution')">
+      Indef Delay
+    </label>
+  </div>
+  <div class="flexlayout row center flexgap" style="width: 100%;">
+    <mat-form-field floatLabel="always" style="width: 600px;">
+      <mat-label>Mission Comment(s):</mat-label>
+      <textarea matInput [formField]="missionForm.comments" cdkTextareaAutosize
+        (blur)="update('comments')"></textarea>
+    </mat-form-field>
+  </div>
+  @if (sensorButtons().length > 1) {
+    <div class="flexlayout row center" style="width: 100%;">
+      @for (btn of sensorButtons(); track btn.id) {
+        <button matButton="filled" class="upload-button" (click)="sensor(btn.value)">
+          {{btn.value}}
+        </button>
+      }
+    </div>
+  }
+  <router-outlet></router-outlet>
+</div>

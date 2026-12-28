@@ -1,0 +1,6 @@
+<div class="flexlayout row topleft">
+  <app-admin-accounts-list [accounts]="adminService.accounts()" 
+    [selectedItem]="adminService.selectedUser().id" (itemSelected)="selectUser($event)">
+  </app-admin-accounts-list>
+  <router-outlet></router-outlet>
+</div>

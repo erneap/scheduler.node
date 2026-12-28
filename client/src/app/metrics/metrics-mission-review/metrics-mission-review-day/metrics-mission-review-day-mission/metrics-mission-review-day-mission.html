@@ -1,0 +1,58 @@
+<div class="flexlayout column topleft" style="margin-bottom: 5px;">
+  <div class="flexlayout row topleft">
+    <div class="flexlayout row center msntitle">Platform</div>
+    <div class="flexlayout row center msntitle">Sortie</div>
+    <div class="flexlayout row center msntitle">Exploitation</div>
+    <div class="flexlayout row center msntitle">Article</div>
+    <div class="flexlayout row center msntitle">Comm</div>
+    <div class="flexlayout row center msntitle">Primary DGS</div>
+    <div class="flexlayout row center msntitle">&nbsp;</div>
+    <div class="flexlayout row center msntitle">&nbsp;</div>
+    <div class="flexlayout row center msntitle">&nbsp;</div>
+  </div>
+  <div class="flexlayout row topleft">
+    <div class="flexlayout row center data">{{mission().platformID.toUpperCase()}}</div>
+    <div class="flexlayout row center data">{{mission().sortieID}}</div>
+    <div class="flexlayout row center data">
+      {{(mission().exploitation !== '') ? mission().exploitation.toUpperCase() : '&nbsp;'}}
+    </div>
+    <div class="flexlayout row center data">
+      {{(mission().tailNumber !== '') ? mission().tailNumber.toUpperCase() : '&nbsp;'}}
+    </div>
+    <div class="flexlayout row center data">
+      {{(mission().communications !== '') ? mission().communications.toUpperCase() : '&nbsp;'}}
+    </div>
+    <div class="flexlayout row center data">
+      {{(mission().primaryDCGS !== '') ? mission().primaryDCGS.toUpperCase() : '&nbsp;'}}
+    </div>
+    <div class="flexlayout row center data">&nbsp;</div>
+    <div class="flexlayout row center data">&nbsp;</div>
+    <div class="flexlayout row center data">&nbsp;</div>
+  </div>
+  <div class="flexlayout row topleft">
+    <div class="flexlayout row center title">Sensor</div>
+    <div class="flexlayout row center title">PreMission</div>
+    <div class="flexlayout row center title">Scheduled</div>
+    <div class="flexlayout row center title">Executed</div>
+    <div class="flexlayout row center title">PostMission</div>
+    <div class="flexlayout row center title">Code</div>
+    <div class="flexlayout row center title">Kit Number</div>
+    <div class="flexlayout row center title">Outage Min</div>
+    <div class="flexlayout row center title">% Executed</div>
+  </div>
+  @if (mission().sensors.length > 0) {
+    @for (sen of mission().sensors; track sen.sensorID) {
+      <app-metrics-mission-review-day-mission-sensor [sensor]="sen">
+      </app-metrics-mission-review-day-mission-sensor>
+    }
+  }
+  @else {
+    <div class="flexlayout row center nosensor">No Sensor Data Included!</div>
+  }
+  <div class="flexlayout row topleft">
+    <div class="flexlayout row center title">Comments</div>
+    <div class="flexlayout row center comment">
+      {{(getComment() !== '') ? getComment() : '&nbsp;'}}
+    </div>
+  </div>
+</div>

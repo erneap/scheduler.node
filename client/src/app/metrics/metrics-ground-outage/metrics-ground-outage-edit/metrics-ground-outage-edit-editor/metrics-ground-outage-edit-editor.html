@@ -1,0 +1,97 @@
+<div class="flexlayout column topleft">
+  <div class="flexlayout row center title" style="margin-bottom: 5px;">Ground Outage Editor</div>
+  <div class="flexlayout row center flexgap" style="width: 100%;">
+    <mat-form-field floatLabel="always" style="width: 250px;">
+      <mat-label>Ground System</mat-label>
+      <input matInput [formField]="outageForm.system">
+    </mat-form-field>
+    <mat-form-field floatLabel="always" style="width: 250px;">
+      <mat-label>System Enclave</mat-label>
+      <input matInput [formField]="outageForm.enclave">
+    </mat-form-field>
+    <mat-form-field floatLabel="always" style="width: 250px;">
+      <mat-label>Outage Date</mat-label>
+      <input matInput [formField]="outageForm.outageDate" [matDatepicker]="picker">
+      <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+      <mat-datepicker #picker></mat-datepicker>
+    </mat-form-field>
+  </div>
+  <div class="flexlayout row center flexgap" style="width: 100%;">
+    <mat-form-field floatLabel="always" style="width: 250px;">
+      <mat-label>Outage Number</mat-label>
+      <input matInput type="number" [formField]="outageForm.outageNumber" 
+        (change)="update('outagenumber')">
+      @if (outageForm.outageNumber().invalid()) {
+        <mat-error>* minumum value of 1</mat-error>
+      }
+    </mat-form-field>
+    <mat-form-field floatLabel="always" style="width: 250px;">
+      <mat-label>Mission Capability</mat-label>
+      <mat-select [formField]="outageForm.capability" 
+        (selectionChange)="update('capability')">
+        <mat-option value="FMC" style="color: white;">FMC</mat-option>
+        <mat-option value="PMC" style="color: white;">PMC</mat-option>
+        <mat-option value="NMC" style="color: white;">NMC</mat-option>
+      </mat-select>
+    </mat-form-field>
+    <mat-form-field floatLabel="always" style="width: 250px;">
+      <mat-label>Outage Time (Mins)</mat-label>
+      <input matInput type="number" [formField]="outageForm.outageMinutes"
+        (change)="update('outageminutes')">
+      @if (outageForm.outageMinutes().invalid()) {
+        <mat-error>* minumum value of 1</mat-error>
+      }
+    </mat-form-field>
+  </div>
+  <div class="flexlayout row center flexgap" style="width: 100%;margin-bottom: 10px;">
+    <label>
+      <input type="checkbox" [formField]="outageForm.missionOutage" 
+        (change)="update('missionOutage')">
+      During Mission
+    </label>
+  </div>
+  <div class="flexlayout row center flexgap" style="width: 100%;">
+    <mat-form-field floatLabel="always" style="width: 250px;">
+      <mat-label>Subsystem(s)</mat-label>
+      <input matInput [formField]="outageForm.subsystem" (blur)="update('subsystem')">
+    </mat-form-field>
+    <mat-form-field floatLabel="always" style="width: 250px;">
+      <mat-label>Serena Ticket #</mat-label>
+      <input matInput [formField]="outageForm.serena" (blur)="update('serena')">
+      @if (outageForm.serena().invalid()) {
+        <mat-error>* required</mat-error>
+      }
+    </mat-form-field>
+    <mat-form-field floatLabel="always" style="width: 250px;">
+      <mat-label>Major Area/System</mat-label>
+      <input matInput [formField]="outageForm.majorarea" (blur)="update('majorarea')">
+    </mat-form-field>
+  </div>
+  <div class="flexlayout row center flexgap" style="width: 100%;">
+    <mat-form-field floatLabel="always" style="width: 99%;">
+      <mat-label>Problem</mat-label>
+      <textarea matInput [formField]="outageForm.problem" (blur)="update('problem')"
+        cdkTextareaAutosize="true">
+      </textarea>
+      @if (outageForm.problem().invalid()) {
+        <mat-error>* required</mat-error>
+      }
+    </mat-form-field>
+  </div>
+  <div class="flexlayout row center flexgap" style="width: 100%;">
+    <mat-form-field floatLabel="always" style="width: 99%;">
+      <mat-label>Fix Action(s)</mat-label>
+      <textarea matInput [formField]="outageForm.fixaction" (blur)="update('fixaction')"
+        cdkTextareaAutosize="true">
+      </textarea>
+      @if (outageForm.fixaction().invalid()) {
+        <mat-error>* required</mat-error>
+      }
+    </mat-form-field>
+  </div>
+  <div class="flexlayout row center flexgap" style="width: 100%;">
+    <button matButton="filled" class="delete-button" (click)="onDelete()">
+      Delete
+    </button>
+  </div>
+</div>

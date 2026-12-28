@@ -1,0 +1,8 @@
+<div class="row">
+  <div [class]="getClasses('date')">
+    {{getDate(this.entry().date)}}
+  </div>
+  <div [class]="getClasses('message')">
+    {{this.entry().entry}}
+  </div>
+</div>

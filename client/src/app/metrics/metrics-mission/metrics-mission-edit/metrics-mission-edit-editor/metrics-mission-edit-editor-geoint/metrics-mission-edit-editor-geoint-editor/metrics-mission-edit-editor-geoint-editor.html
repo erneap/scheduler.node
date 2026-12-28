@@ -1,0 +1,78 @@
+<div class="flexlayout column topleft separator" style="min-width: 600px;">
+  <div class="flexlayout row center" style="width: 100%; margin-bottom: 5px;">
+    <div class="flexlayout row topleft title">GEOINT Sensor Information</div>
+  </div>
+  @if (possibleSensors().length > 1) {
+    <div class="flexlayout row center flexgap" style="width: 100%;">
+      <div class="flexlayout row center label">Choose GEOINT Sensor: </div>
+      @for (sen of possibleSensors(); track sen.id) {
+        <label>
+          <input type="radio" [value]="sen.id" [formField]="geointForm.sensor"
+            (blur)="update('sensor')">
+          {{sen.value}}
+        </label>
+      }
+    </div>
+  }
+  <div class="flexlayout row center flexgap" style="width: 100%;margin-top: 10px;">
+    <mat-form-field floatLabel="always" style="width: 250px;">
+      <mat-label>Sensor Kit Number</mat-label>
+      <input matInput [formField]="geointForm.kitnumber" (blur)="update('kitnumber')">
+    </mat-form-field>
+    <mat-form-field floatLabel="always" style="width: 250px;">
+      <mat-label>Final Code</mat-label>
+      <input matInput type="number" [formField]="geointForm.finalcode" 
+        (blur)="update('finalcode')">
+    </mat-form-field>
+  </div>
+  <div class="flexlayout row center flexgap" style="width: 100%;">
+    <mat-form-field floatLabel="always" style="width: 250px;">
+      <mat-label>Pre-Mission Time</mat-label>
+      <input matInput [formField]="geointForm.premission" (blur)="update('premission')">
+    </mat-form-field>
+    <mat-form-field floatLabel="always" style="width: 250px;">
+      <mat-label>Mission Scheduled Time</mat-label>
+      <input matInput [formField]="geointForm.scheduled" (blur)="update('scheduled')">
+    </mat-form-field>
+    <mat-form-field floatLabel="always" style="width: 250px;">
+      <mat-label>Mission Execution Time</mat-label>
+      <input matInput [formField]="geointForm.execution" (blur)="update('executed')">
+    </mat-form-field>
+    <mat-form-field floatLabel="always" style="width: 250px;">
+      <mat-label>Post-Mission Time</mat-label>
+      <input matInput [formField]="geointForm.postmission" (blur)="update('postmission')">
+    </mat-form-field>
+  </div>
+  <div class="flexlayout row center flexgap" style="width: 100%;">
+    <mat-form-field floatLabel="always" style="width: 250px;">
+      <mat-label>Additional Ring Time</mat-label>
+      <input matInput [formField]="geointForm.additional" (blur)="update('additional')">
+    </mat-form-field>
+    <mat-form-field floatLabel="always" style="width: 250px;">
+      <mat-label>Sensor Outage Time</mat-label>
+      <input matInput type="number" [formField]="geointForm.sensoroutage"
+        (blur)="update('sensoroutage')">
+    </mat-form-field>
+    <mat-form-field floatLabel="always" style="width: 250px;">
+      <mat-label>Ground Outage Time</mat-label>
+      <input matInput type="number" [formField]="geointForm.groundoutage"
+        (blur)="update('groundoutage')">
+    </mat-form-field>
+  </div>
+  <div class="flexlayout row center flexgap" style="width: 100%;">
+    <label>Ground Control Equipment: </label>
+    <label>
+      <input type="checkbox" [formField]="geointForm.aps" (change)="update('aps')">APS
+    </label>
+    <label>
+      <input type="checkbox" [formField]="geointForm.apsplus" (change)="update('apsplus')">APS+
+    </label>
+  </div>
+  <div class="flexlayout row center" style="width: 100%;margin-top:10px;">
+    <mat-form-field floatLabel="always" style="width: 600px;">
+      <mat-label>Sensor Comments</mat-label>
+      <textarea matInput [formField]="geointForm.comments" cdkTextareaAutosize
+        (blur)="update('comments')"></textarea>
+    </mat-form-field>
+  </div>
+</div>

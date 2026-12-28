@@ -1,0 +1,18 @@
+<div class="flexlayout column center">
+  <div class="flexlayout row center label">Purge Request Form</div>
+  <mat-form-field floatLabel="always" style="width: 300px;">
+    <mat-label>Purge Data Before:</mat-label>
+    <input matInput [matDatepicker]="picker" [formField]="purgeForm.purgeDate">
+    <mat-hint>MM/DD/YYYY</mat-hint>
+    <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+    <mat-datepicker #picker></mat-datepicker>
+  </mat-form-field>
+  <div class="flexlayout row center" style="width: 100%;">
+    <button matButton="filled" class="delete-button" (click)="purgeData()">
+      Purge Data
+    </button>
+  </div>
+  @if (purgeComplete()) {
+    <div class="flexlayout row center label" style="margin-top: 10px;">Purge Completed!</div>
+  }
+</div>

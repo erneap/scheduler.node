@@ -1,0 +1,16 @@
+<div class="flexlayout column topleft" style="margin-bottom: 20px;">
+  <div class="flexlayout row center title">
+    {{formatter.format(day().date)}}
+  </div>
+  @if (day().missions.length > 0) {
+    @for (msn of day().missions; track msn.missionDate) {
+      <app-metrics-mission-review-day-mission [mission]="msn">
+      </app-metrics-mission-review-day-mission>
+    }
+  }
+  @else {
+    <div class="flexlayout row center nomission">
+      No Missions Entered for this Date!
+    </div>
+  }
+</div>

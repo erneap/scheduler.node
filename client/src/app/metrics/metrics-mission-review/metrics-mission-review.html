@@ -1,0 +1,27 @@
+<div class="flexlayout column topleft view">
+  <div class="flexlayout row topleft" style="width: 100%;">
+    <div class="flexlayout row center title">Mission Reviewer</div>
+    <div class="flex-spacer"></div>
+    <div class="flexlayout row center flexgap">
+      <mat-form-field floatLabel="always" style="width: 250px;">
+        <mat-label>Review Start Date</mat-label>
+        <input matInput [matDatepicker]="startpicker" [formField]="reviewForm.start"
+          (dateChange)="changeDay('start')">
+        <mat-datepicker-toggle matIconSuffix [for]="startpicker"></mat-datepicker-toggle>
+        <mat-datepicker #startpicker></mat-datepicker>
+      </mat-form-field>
+      <mat-form-field floatLabel="always" style="width: 250px;">
+        <mat-label>Review End Date</mat-label>
+        <input matInput [matDatepicker]="endpicker" [formField]="reviewForm.end"
+          (dateChange)="changeDay('end')">
+        <mat-datepicker-toggle matIconSuffix [for]="endpicker"></mat-datepicker-toggle>
+        <mat-datepicker #endpicker></mat-datepicker>
+      </mat-form-field>
+    </div>
+  </div>
+  <div class="flexlayout column topleft viewer" [style]="viewerStyle()">
+    @for (day of days(); track day.date.getTime()) {
+      <app-metrics-mission-review-day [day]="day"></app-metrics-mission-review-day>
+    }
+  </div>
+</div>

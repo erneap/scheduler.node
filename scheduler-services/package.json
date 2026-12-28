@@ -1,0 +1,38 @@
+{
+  "name": "scheduler-services",
+  "version": "1.5.53",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "/dist"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "publish": "npm version patch && npx tsc && cd dist && npm version patch && npm publish && cd ..",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "description": "",
+  "devDependencies": {
+    "@types/adm-zip": "^0.5.8",
+    "@types/express": "^5.0.6",
+    "@types/mongodb": "^4.0.6",
+    "@types/multer": "^2.1.0",
+    "@types/nodemailer": "^8.0.0",
+    "typescript": "^6.0.3"
+  },
+  "dependencies": {
+    "adm-zip": "^0.5.17",
+    "bcrypt-ts": "^8.0.1",
+    "exceljs": "^4.4.0",
+    "express": "^5.2.1",
+    "mariadb": "^3.5.2",
+    "mongodb": "^7.2.0",
+    "multer": "^2.1.1",
+    "nodemailer": "^8.0.9",
+    "scheduler-models": "^1.5.50",
+    "uuid": "^14.0.0"
+  }
+}

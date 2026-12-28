@@ -1,0 +1,65 @@
+<div class="flexlayout column topleft separator" style="min-width: 600px;">
+  <div class="flexlayout row center" style="width: 100%; margin-bottom: 5px;">
+    <div class="flexlayout row topleft title">DDSA Sensor Information</div>
+  </div>
+  <div class="flexlayout row center flexgap" style="width: 100%;margin-top: 10px;">
+    <mat-form-field floatLabel="always" style="width: 250px;">
+      <mat-label>Sensor Kit Number</mat-label>
+      <input matInput [formField]="ddsaForm.kitnumber" (blur)="update('kitnumber')">
+    </mat-form-field>
+    <mat-form-field floatLabel="always" style="width: 250px;">
+      <mat-label>Final Code</mat-label>
+      <input matInput type="number" [formField]="ddsaForm.finalcode" 
+        (blur)="update('finalcode')">
+    </mat-form-field>
+    <mat-form-field floatLabel="always" style="width: 250px;">
+      <mat-label>Mission Tower</mat-label>
+      <mat-select [formField]="ddsaForm.tower" (selectionChange)="update('tower')">
+        <mat-option value="1">1</mat-option>
+        <mat-option value="2">2</mat-option>
+        <mat-option value="3">3</mat-option>
+      </mat-select>
+    </mat-form-field>
+  </div>
+  <div class="flexlayout row center flexgap" style="width: 100%;">
+    <mat-form-field floatLabel="always" style="width: 250px;">
+      <mat-label>Pre-Mission Time</mat-label>
+      <input matInput [formField]="ddsaForm.premission" (blur)="update('premission')">
+    </mat-form-field>
+    <mat-form-field floatLabel="always" style="width: 250px;">
+      <mat-label>Mission Scheduled Time</mat-label>
+      <input matInput [formField]="ddsaForm.scheduled" (blur)="update('scheduled')">
+    </mat-form-field>
+    <mat-form-field floatLabel="always" style="width: 250px;">
+      <mat-label>Mission Execution Time</mat-label>
+      <input matInput [formField]="ddsaForm.execution" (blur)="update('executed')">
+    </mat-form-field>
+    <mat-form-field floatLabel="always" style="width: 250px;">
+      <mat-label>Post-Mission Time</mat-label>
+      <input matInput [formField]="ddsaForm.postmission" (blur)="update('postmission')">
+    </mat-form-field>
+  </div>
+  <div class="flexlayout row center flexgap" style="width: 100%;">
+    <mat-form-field floatLabel="always" style="width: 250px;">
+      <mat-label>Additional Ring Time</mat-label>
+      <input matInput [formField]="ddsaForm.additional" (blur)="update('additional')">
+    </mat-form-field>
+    <mat-form-field floatLabel="always" style="width: 250px;">
+      <mat-label>Sensor Outage Time</mat-label>
+      <input matInput type="number" [formField]="ddsaForm.sensoroutage"
+        (blur)="update('sensoroutage')">
+    </mat-form-field>
+    <mat-form-field floatLabel="always" style="width: 250px;">
+      <mat-label>Ground Outage Time</mat-label>
+      <input matInput type="number" [formField]="ddsaForm.groundoutage"
+        (blur)="update('groundoutage')">
+    </mat-form-field>
+  </div>
+  <div class="flexlayout row center" style="width: 100%;margin-top:10px;">
+    <mat-form-field floatLabel="always" style="width: 600px;">
+      <mat-label>Sensor Comments</mat-label>
+      <textarea matInput [formField]="ddsaForm.comments" cdkTextareaAutosize
+        (blur)="update('comments')"></textarea>
+    </mat-form-field>
+  </div>
+</div>

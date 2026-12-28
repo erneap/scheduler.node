@@ -1,0 +1,32 @@
+.row {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  align-items: stretch;
+}
+
+.date {
+  width: 150px;
+  border: solid 1px black;
+  color: black;
+  font-size: 1.0rem;
+}
+
+.entry {
+  width: 496px;
+  border: solid 1px black;
+  color: black;
+  font-size: 1.0rem;
+}
+
+.white {
+  background-color: white;
+}
+
+.warning {
+  background-color: #ff9900;
+}
+
+.error {
+  background-color: #ff66a3;
+}

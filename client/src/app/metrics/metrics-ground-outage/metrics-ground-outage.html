@@ -1,0 +1,13 @@
+<div class="flexlayout column topleft view">
+  <div class="flexlayout row topleft title">Metrics Ground Outage Editor</div>
+  <div class="flexlayout row topleft flexgap">
+    <div class="flexlayout column center">
+      <div class="flexlayout row center label">Ground Outages</div>
+      <app-list [width]="300" [height]="getListHeight()" [list]="metricsService.outages()"
+        [selectedItem]="metricsService.selectedOutageID()"
+        (itemSelected)="selectOutage($event)">
+      </app-list>
+    </div>
+    <router-outlet></router-outlet>
+  </div>
+</div>

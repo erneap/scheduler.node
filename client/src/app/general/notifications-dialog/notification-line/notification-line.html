@@ -1,0 +1,14 @@
+<div class="flexlayout row center" style="border: solid 1px white;">
+  <div class="flexlayout column center" style="height: 100%">
+    <input type="checkbox" [formField]="noticeForm.isChecked" (change)="onCheck()">
+  </div>
+  <div class="flexlayout column center" style="width: 100px;height: 100%;">
+    {{formatter.format(notice().date)}}
+  </div>
+  <div class="flexlayout column center " style="width: 100px;height: 100%;">
+    {{getUser(notice().from)}}
+  </div>
+  <div class="flexlayout column topleft" style="width: 300px">
+    {{notice().message}}
+  </div>
+</div>
