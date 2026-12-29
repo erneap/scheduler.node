@@ -1,3 +1,4 @@
+import { Employee } from "../scheduler/employees";
 import { Name } from "./name";
 import { IPermission, Permission } from "./permission";
 import { ISecurityQuestion, SecurityQuestion } from "./question";
@@ -17,6 +18,7 @@ export interface IUser2
     additionalEmails?: string[];
     questions?: ISecurityQuestion[];
     permissions?: IPermission[];
+    employee?: Employee;
 }
 
 export class User2 implements IUser2
@@ -34,7 +36,7 @@ export class User2 implements IUser2
     public questions?: ISecurityQuestion[];
     public permissions?: IPermission[];
 
-    constructor(usr: IUser2) {
+    constructor(usr?: IUser2) {
         this.id = (usr) ? usr.id : "";
         this.team = (usr && usr.team) ? usr.team : "";
         this.site = (usr && usr.site) ? usr.site : "";
@@ -72,6 +74,32 @@ export class User2 implements IUser2
                 }
             });
         }
+    }
+
+    compareTo(other?: User2): number {
+        if (other === undefined) return -1;
+        return this.name.compareTo(other.name);
+    }
+
+    static convertFromUserDB(usr?: IUserDB): User2 | undefined {
+        if (usr !== undefined) {
+            const user = new User2();
+            user.id = usr.id;
+            user.team = usr.team;
+            user.site = usr.site;
+            user.emailAddress = usr.emailAddress;
+            user.password = usr.password;
+            user.passwordExpires = new Date(usr.passwordExpires);
+            user.badAttempts = usr.badAttempts;
+            user.name = Name.fromJson(usr.name);
+            user.resetToken = ResetToken.fromJson(usr.resetToken)
+            user.additionalEmails = [];
+            if (usr.additionalEmails !== undefined) {
+                user.additionalEmails = JSON.parse(usr.additionalEmails);
+            }
+            return user;
+        }
+        return undefined;
     }
 }
 

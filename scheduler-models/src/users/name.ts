@@ -43,4 +43,32 @@ export class Name implements IName {
         return this.last + ', ' + this.first;
     }
 
+    compareTo(other?: Name) {
+        if (other === undefined) return -1;
+        if (this.last === other.last) {
+            if (this.first === other.first) {
+                if (this.middle === undefined && other.middle === undefined) {
+                    return 0;
+                } else if (this.middle === undefined) {
+                    return 1;
+                } else if (other.middle === undefined) {
+                    return -1;
+                } else {
+                    return (this.middle < other.middle) ? -1 : 1;
+                }
+            }
+            return (this.first < other.first) ? -1 : 1;
+        }
+        return (this.last < other.last) ? -1 : 1;
+    }
+
+    static fromJson(jsonString: string): Name {
+        const raw = JSON.parse(jsonString);
+        const newName = new Name();
+        newName.first = raw.first;
+        newName.last = raw.last;
+        newName.middle = (raw.middle) ? raw.middle : undefined;
+        return newName;
+    }
+
 }

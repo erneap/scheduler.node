@@ -57,4 +57,17 @@ export class ResetToken implements IResetToken {
         }
         return false;
     }
+
+    static fromJson(jsonString?: string): ResetToken | undefined {
+        if (jsonString !== undefined && jsonString !== '') {
+            const raw = JSON.parse(jsonString);
+            if (raw.token !== undefined && raw.expires !== undefined) {
+                const token = new ResetToken();
+                token.token = raw.token;
+                token.expires = new Date(raw.expires);
+                return token;
+            }
+        }
+        return undefined;
+    }
 }
