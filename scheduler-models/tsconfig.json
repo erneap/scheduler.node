@@ -9,6 +9,7 @@
     "outDir": "./dist",                                   /* Specify an output folder for all emitted files. */
     "preserveConstEnums": true,
     "sourceMap": true,
+    "types": [ "node" ]
   },
   "include": ["src/**/*"]
 }

@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 /**
  * This interface provides the framework for the security question.  
  * Namely, a security question and its encrypted answer.
@@ -40,5 +41,21 @@ export class SecurityQuestion implements ISecurityQuestion {
         return (this.id < other.id) ? -1 : 1;
     }
     return -1;
+  }
+
+  setAnswer(value?: string) {
+    if (value === undefined) 
+    { 
+        this.answer = ""; 
+    } else {
+      this.answer = createHash('sha256').update(value).digest('hex');
+    }
+  }
+
+  checkAnswer(value: string): boolean
+  {
+    if (value === "") return false;
+    const hash = createHash('sha256').update(value).digest('hex');
+    return this.answer === hash;
   }
 }
